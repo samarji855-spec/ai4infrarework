@@ -1,0 +1,4 @@
+Priority    Name             Access    Direction    Protocol    Source       Port
+----------  ---------------  --------  -----------  ----------  -----------  ------
+100         AllowSQLFromApp  Allow     Inbound      Tcp         10.0.1.0/24  1433
+110         AllowRDPFromApp  Allow     Inbound      Tcp         10.0.1.0/24  3389

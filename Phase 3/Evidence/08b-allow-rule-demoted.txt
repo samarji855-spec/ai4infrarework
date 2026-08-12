@@ -1,0 +1,20 @@
+{
+  "access": "Allow",
+  "destinationAddressPrefix": "*",
+  "destinationAddressPrefixes": [],
+  "destinationPortRange": "1433",
+  "destinationPortRanges": [],
+  "direction": "Inbound",
+  "etag": "W/\"6993c795-4c69-4cd9-b1d1-ed4502e567c6\"",
+  "id": "/subscriptions/b0b5f920-f879-4c54-9cf4-ee2410b65536/resourceGroups/rg-ailab-samarjith/providers/Microsoft.Network/networkSecurityGroups/nsg-db/securityRules/AllowSQLFromApp",
+  "name": "AllowSQLFromApp",
+  "priority": 200,
+  "protocol": "Tcp",
+  "provisioningState": "Succeeded",
+  "resourceGroup": "rg-ailab-samarjith",
+  "sourceAddressPrefix": "10.0.1.0/24",
+  "sourceAddressPrefixes": [],
+  "sourcePortRange": "*",
+  "sourcePortRanges": [],
+  "type": "Microsoft.Network/networkSecurityGroups/securityRules"
+}

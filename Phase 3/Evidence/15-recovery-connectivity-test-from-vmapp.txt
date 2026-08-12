@@ -1,0 +1,16 @@
+{
+  "value": [
+    {
+      "code": "ComponentStatus/StdOut/succeeded",
+      "displayStatus": "Provisioning succeeded",
+      "level": "Info",
+      "message": "WARNING: TCP connect to (10.0.2.10 : 1433) failed\nWARNING: Ping to 10.0.2.10 failed with status: TimedOut\n\n\nComputerName           : 10.0.2.10\nRemoteAddress          : 10.0.2.10\nRemotePort             : 1433\nInterfaceAlias         : Ethernet\nSourceAddress          : 10.0.1.10\nPingSucceeded          : False\nPingReplyDetails (RTT) : 0 ms\nTcpTestSucceeded       : False\n\n\n"
+    },
+    {
+      "code": "ComponentStatus/StdErr/succeeded",
+      "displayStatus": "Provisioning succeeded",
+      "level": "Info",
+      "message": ""
+    }
+  ]
+}

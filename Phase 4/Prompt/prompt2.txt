@@ -1,0 +1,31 @@
+Replace Phase 2/scripts/restore.cmd with a Windows batch script that fully restores the
+2
+baseline after the NSG fault.
+3
+ 
+4
+Requirements:
+5
+- Do not use PowerShell.
+6
+- Use Azure CLI only.
+7
+- Resource group: rg-ailab-samarjith
+8
+- NSG: nsg-db
+9
+- Fault rule: DenySQLFromApp
+10
+- Baseline allow rule: AllowSQLFromApp
+11
+- Idempotent behavior:
+12
+- If DenySQLFromApp does not exist, print "DenySQLFromApp not present."
+13
+- Always update AllowSQLFromApp priority back to 100.
+14
+- Verify by listing NSG rules after restore.
+15
+- Print "RESTORE COMPLETE - baseline restored" at the end.
+16
+- Save exactly as Phase 2/scripts/restore.cmd.

@@ -1,0 +1,137 @@
+You are my AI incident analyst for the FinBridge Network Tower capstone.
+2
+ 
+3
+Do NOT execute any command. Analyse the evidence files in my workspace and produce
+4
+a Phase 4 diagnosis and remediation recommendation.
+5
+ 
+6
+Incident context
+7
+- Azure resource group rg-ailab-samarjith
+8
+- App VM vm-app
+9
+- DB VM vm-db, private IP 10.0.2.10
+10
+- DB dependency port TCP 1433
+11
+- NSG nsg-db
+12
+- Baseline rule AllowSQLFromApp originally allowed TCP 1433 from 10.0.1.024
+13
+- Fault action AllowSQLFromApp was changed to priority 200 and DenySQLFromApp was
+14
+created at priority 100 for TCP 1433 from 10.0.1.024.
+15
+ 
+16
+Use these evidence files
+17
+- Phase 3Evidence06b-restore-nsg-verification.txt
+18
+- Phase 3Evidence07-restore-proof.txt
+19
+- Phase 3Evidence08a-fault-priority-error.txt
+20
+- Phase 3Evidence08b-allow-rule-demoted.txt
+21
+- Phase 3Evidence08-fault-injected.txt
+22
+- Phase 3Evidence09-nsg-after-fault.txt
+23
+- Phase 3Evidence10-fault-connectivity-test-from-vmapp.txt
+24
+- Phase 3Evidence11-effective-nsg-after-fault.txt
+25
+- Phase 3Evidence12-activity-log-after-fault.txt
+26
+- Phase 3EvidenceEVIDENCE_LOG.md
+27
+ 
+28
+Answer in this structure
+29
+ 
+30
+1. FIRST EVENT
+31
+Identify the first relevant change or observation from the evidence.
+32
+ 
+33
+2. SYMPTOM
+34
+State what is broken and where it is observed.
+35
+ 
+36
+3. ROOT CAUSE HYPOTHESIS
+37
+Give the most likely root cause in one sentence.
+38
+ 
+39
+4. EVIDENCE-TO-CLAIM MAPPING
+40
+For each evidence file, explain what it proves and how it supports or contradicts
+41
+the hypothesis.
+42
+ 
+43
+5. NSG RULE EVALUATION
+44
+Explain why DenySQLFromApp at priority 100 blocks traffic even though
+45
+AllowSQLFromApp exists at priority 200.
+46
+ 
+47
+6. SAFEST FIX
+48
+Evaluate these options
+49
+A. Restart vm-app
+50
+B. Restart vm-db
+51
+C. Delete DenySQLFromApp and restore AllowSQLFromApp priority to 100
+52
+ 
+53
+For each option, state
+54
+- Restores service Yes  No  Partial
+55
+- Blast radius
+56
+- Reversibility
+57
+- Confidence percentage
+58
+ 
+59
+7. RECOMMENDED REMEDIATION
+60
+Recommend one fix and provide the exact Azure CLI commands, but do not execute them.
+61
+ 
+62
+8. RECOVERY VERIFICATION
+63
+List the exact commands I should run after remediation to prove recovery against baseline.
+64
+ 
+65
+9. HUMAN VALIDATION NOTE
+66
+Add a short note explaining what I should keep, change, or reject from your output.
+67
+ 
+68
+Save your final response as
+69
+Phase 4AI_DIAGNOSIS_AND_REMEDIATION.md

@@ -1,0 +1,12 @@
+============================================================
+RESTORE STARTED - FinBridge Network Tower
+============================================================
+Resource Group: rg-ailab-samarjith
+NSG: nsg-db
+Fault Rule to remove: DenySQLFromApp
+Baseline Allow Rule: AllowSQLFromApp
+
+[PRECHECK] Verifying Azure CLI login...
+EnvironmentName    HomeTenantId                          IsDefault    Name     State    TenantDefaultDomain           TenantDisplayName                 TenantId
+-----------------  ------------------------------------  -----------  -------  -------  ----------------------------  --------------------------------  ------------------------------------
+AzureCloud         d21daa60-8d37-418e-a0c7-09a55af4588b  True         labs114  Enabled  labasservice.onmicrosoft.com  ZippyOPS Consulting Services LLP  d21daa60-8d37-418e-a0c7-09a55af4588b

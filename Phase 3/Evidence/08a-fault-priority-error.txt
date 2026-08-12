@@ -1,0 +1,1 @@
+Fault injection first attempt failed because Azure NSG priority 90 is invalid. Azure NSG priority range starts from 100. 

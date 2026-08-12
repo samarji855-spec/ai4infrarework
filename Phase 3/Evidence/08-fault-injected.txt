@@ -1,0 +1,21 @@
+{
+  "access": "Deny",
+  "description": "CAPSTONE FAULT: Block SQL 1433 from app subnet",
+  "destinationAddressPrefix": "*",
+  "destinationAddressPrefixes": [],
+  "destinationPortRange": "1433",
+  "destinationPortRanges": [],
+  "direction": "Inbound",
+  "etag": "W/\"62e93369-be3a-4172-9c9b-3111a8935deb\"",
+  "id": "/subscriptions/b0b5f920-f879-4c54-9cf4-ee2410b65536/resourceGroups/rg-ailab-samarjith/providers/Microsoft.Network/networkSecurityGroups/nsg-db/securityRules/DenySQLFromApp",
+  "name": "DenySQLFromApp",
+  "priority": 100,
+  "protocol": "Tcp",
+  "provisioningState": "Succeeded",
+  "resourceGroup": "rg-ailab-samarjith",
+  "sourceAddressPrefix": "10.0.1.0/24",
+  "sourceAddressPrefixes": [],
+  "sourcePortRange": "*",
+  "sourcePortRanges": [],
+  "type": "Microsoft.Network/networkSecurityGroups/securityRules"
+}

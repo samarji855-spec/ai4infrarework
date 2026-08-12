@@ -1,0 +1,87 @@
+Create a file named:
+2
+ 
+3
+Phase 4/AI_DIAGNOSIS_AND_REMEDIATION.md
+4
+ 
+5
+Analyse the following incident evidence and provide diagnosis.
+6
+ 
+7
+Environment:
+8
+- Resource Group: rg-ailab-samarjith
+9
+- vm-app: 10.0.1.10
+10
+- vm-db: 10.0.2.10
+11
+- NSG: nsg-db
+12
+ 
+13
+Baseline:
+14
+- AllowSQLFromApp priority 100
+15
+- AllowRDPFromApp priority 110
+16
+ 
+17
+Fault:
+18
+- AllowSQLFromApp moved to priority 200
+19
+- DenySQLFromApp created at priority 100
+20
+ 
+21
+Recovery:
+22
+- DenySQLFromApp removed
+23
+- AllowSQLFromApp restored to priority 100
+24
+ 
+25
+Evidence:
+26
+- 09-nsg-after-fault.txt
+27
+- 14-nsg-after-restore.txt
+28
+- 15-recovery-connectivity-test-from-vmapp.txt
+29
+- EVIDENCE_LOG.md
+30
+ 
+31
+Answer in sections:
+32
+ 
+33
+1. Incident Summary
+34
+2. Timeline
+35
+3. Root Cause
+36
+4. Evidence Mapping
+37
+5. Why the Fault Occurred
+38
+6. Why Connectivity Is Still Reporting False After Restore
+39
+7. Recommended Additional Validation
+40
+8. Lessons Learned
+41
+9. Preventive Controls
+42
+10. Final Remediation Recommendation
+43
+ 
+44
+Save to Phase 4/AI_DIAGNOSIS_AND_REMEDIATION.md

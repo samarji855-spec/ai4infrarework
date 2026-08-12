@@ -1,0 +1,1 @@
+Restore was tested before fault injection. DenySQLFromApp was not present and baseline NSG rules were verified. 
