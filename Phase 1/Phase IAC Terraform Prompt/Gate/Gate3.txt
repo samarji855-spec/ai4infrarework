@@ -1,0 +1,674 @@
+c:\Users\labuser\Documents\training\ai4infrarework\iac>C:\Windows\System32\terraform_1.15.8_windows_386\terraform.exe plan -out=tfplan
+
+Terraform used the selected providers to generate the following execution plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # azurerm_network_interface.app will be created
+  + resource "azurerm_network_interface" "app" {
+      + accelerated_networking_enabled = (known after apply)
+      + applied_dns_servers            = (known after apply)
+      + dns_servers                    = (known after apply)
+      + enable_accelerated_networking  = (known after apply)
+      + enable_ip_forwarding           = (known after apply)
+      + id                             = (known after apply)
+      + internal_domain_name_suffix    = (known after apply)
+      + ip_forwarding_enabled          = (known after apply)
+      + location                       = "eastus"
+      + mac_address                    = (known after apply)
+      + name                           = "nic-app"
+      + private_ip_address             = (known after apply)
+      + private_ip_addresses           = (known after apply)
+      + resource_group_name            = "rg-ailab-samarjith"
+      + tags                           = {
+          + "env"     = "lab"
+          + "owner"   = "samarjith"
+          + "project" = "FinBridge"
+          + "tower"   = "Network"
+        }
+      + virtual_machine_id             = (known after apply)
+
+      + ip_configuration {
+          + gateway_load_balancer_frontend_ip_configuration_id = (known after apply)
+          + name                                               = "internal"
+          + primary                                            = (known after apply)
+          + private_ip_address                                 = "10.0.1.10"
+          + private_ip_address_allocation                      = "Static"
+          + private_ip_address_version                         = "IPv4"
+          + public_ip_address_id                               = (known after apply)
+          + subnet_id                                          = (known after apply)
+        }
+    }
+
+  # azurerm_network_interface.db will be created
+  + resource "azurerm_network_interface" "db" {
+      + accelerated_networking_enabled = (known after apply)
+      + applied_dns_servers            = (known after apply)
+      + dns_servers                    = (known after apply)
+      + enable_accelerated_networking  = (known after apply)
+      + enable_ip_forwarding           = (known after apply)
+      + id                             = (known after apply)
+      + internal_domain_name_suffix    = (known after apply)
+      + ip_forwarding_enabled          = (known after apply)
+      + location                       = "eastus"
+      + mac_address                    = (known after apply)
+      + name                           = "nic-db"
+      + private_ip_address             = (known after apply)
+      + private_ip_addresses           = (known after apply)
+      + resource_group_name            = "rg-ailab-samarjith"
+      + tags                           = {
+          + "env"     = "lab"
+          + "owner"   = "samarjith"
+          + "project" = "FinBridge"
+          + "tower"   = "Network"
+        }
+      + virtual_machine_id             = (known after apply)
+
+      + ip_configuration {
+          + gateway_load_balancer_frontend_ip_configuration_id = (known after apply)
+          + name                                               = "internal"
+          + primary                                            = (known after apply)
+          + private_ip_address                                 = "10.0.2.10"
+          + private_ip_address_allocation                      = "Static"
+          + private_ip_address_version                         = "IPv4"
+          + subnet_id                                          = (known after apply)
+        }
+    }
+
+  # azurerm_network_security_group.app will be created
+  + resource "azurerm_network_security_group" "app" {
+      + id                  = (known after apply)
+      + location            = "eastus"
+      + name                = "nsg-app"
+      + resource_group_name = "rg-ailab-samarjith"
+      + security_rule       = [
+          + {
+              + access                                     = "Allow"
+              + destination_address_prefix                 = "*"
+              + destination_address_prefixes               = []
+              + destination_application_security_group_ids = []
+              + destination_port_range                     = "3389"
+              + destination_port_ranges                    = []
+              + direction                                  = "Inbound"
+              + name                                       = "AllowRDPFromMe"
+              + priority                                   = 100
+              + protocol                                   = "Tcp"
+              + source_address_prefix                      = "172.178.11.150/32"
+              + source_address_prefixes                    = []
+              + source_application_security_group_ids      = []
+              + source_port_range                          = "*"
+              + source_port_ranges                         = []
+                # (1 unchanged attribute hidden)
+            },
+        ]
+      + tags                = {
+          + "env"     = "lab"
+          + "owner"   = "samarjith"
+          + "project" = "FinBridge"
+          + "tower"   = "Network"
+        }
+    }
+
+  # azurerm_network_security_group.db will be created
+  + resource "azurerm_network_security_group" "db" {
+      + id                  = (known after apply)
+      + location            = "eastus"
+      + name                = "nsg-db"
+      + resource_group_name = "rg-ailab-samarjith"
+      + security_rule       = [
+          + {
+              + access                                     = "Allow"
+              + destination_address_prefix                 = "*"
+              + destination_address_prefixes               = []
+              + destination_application_security_group_ids = []
+              + destination_port_range                     = "1433"
+              + destination_port_ranges                    = []
+              + direction                                  = "Inbound"
+              + name                                       = "AllowSQLFromApp"
+              + priority                                   = 100
+              + protocol                                   = "Tcp"
+              + source_address_prefix                      = "10.0.1.0/24"
+              + source_address_prefixes                    = []
+              + source_application_security_group_ids      = []
+              + source_port_range                          = "*"
+              + source_port_ranges                         = []
+                # (1 unchanged attribute hidden)
+            },
+          + {
+              + access                                     = "Allow"
+              + destination_address_prefix                 = "*"
+              + destination_address_prefixes               = []
+              + destination_application_security_group_ids = []
+              + destination_port_range                     = "3389"
+              + destination_port_ranges                    = []
+              + direction                                  = "Inbound"
+              + name                                       = "AllowRDPFromApp"
+              + priority                                   = 110
+              + protocol                                   = "Tcp"
+              + source_address_prefix                      = "10.0.1.0/24"
+              + source_address_prefixes                    = []
+              + source_application_security_group_ids      = []
+              + source_port_range                          = "*"
+              + source_port_ranges                         = []
+                # (1 unchanged attribute hidden)
+            },
+        ]
+      + tags                = {
+          + "env"     = "lab"
+          + "owner"   = "samarjith"
+          + "project" = "FinBridge"
+          + "tower"   = "Network"
+        }
+    }
+
+  # azurerm_public_ip.app will be created
+  + resource "azurerm_public_ip" "app" {
+      + allocation_method       = "Static"
+      + ddos_protection_mode    = "VirtualNetworkInherited"
+      + fqdn                    = (known after apply)
+      + id                      = (known after apply)
+      + idle_timeout_in_minutes = 4
+      + ip_address              = (known after apply)
+      + ip_version              = "IPv4"
+      + location                = "eastus"
+      + name                    = "pip-app"
+      + resource_group_name     = "rg-ailab-samarjith"
+      + sku                     = "Standard"
+      + sku_tier                = "Regional"
+      + tags                    = {
+          + "env"     = "lab"
+          + "owner"   = "samarjith"
+          + "project" = "FinBridge"
+          + "tower"   = "Network"
+        }
+    }
+
+  # azurerm_resource_group.lab will be created
+  + resource "azurerm_resource_group" "lab" {
+      + id       = (known after apply)
+      + location = "eastus"
+      + name     = "rg-ailab-samarjith"
+      + tags     = {
+          + "env"     = "lab"
+          + "owner"   = "samarjith"
+          + "project" = "FinBridge"
+          + "tower"   = "Network"
+        }
+    }
+
+  # azurerm_storage_account.lab will be created
+  + resource "azurerm_storage_account" "lab" {
+      + access_tier                        = (known after apply)
+      + account_kind                       = "StorageV2"
+      + account_replication_type           = "LRS"
+      + account_tier                       = "Standard"
+      + allow_nested_items_to_be_public    = true
+      + cross_tenant_replication_enabled   = true
+      + default_to_oauth_authentication    = false
+      + dns_endpoint_type                  = "Standard"
+      + enable_https_traffic_only          = (known after apply)
+      + https_traffic_only_enabled         = (known after apply)
+      + id                                 = (known after apply)
+      + infrastructure_encryption_enabled  = false
+      + is_hns_enabled                     = false
+      + large_file_share_enabled           = (known after apply)
+      + local_user_enabled                 = true
+      + location                           = "eastus"
+      + min_tls_version                    = "TLS1_2"
+      + name                               = (known after apply)
+      + nfsv3_enabled                      = false
+      + primary_access_key                 = (sensitive value)
+      + primary_blob_connection_string     = (sensitive value)
+      + primary_blob_endpoint              = (known after apply)
+      + primary_blob_host                  = (known after apply)
+      + primary_blob_internet_endpoint     = (known after apply)
+      + primary_blob_internet_host         = (known after apply)
+      + primary_blob_microsoft_endpoint    = (known after apply)
+      + primary_blob_microsoft_host        = (known after apply)
+      + primary_connection_string          = (sensitive value)
+      + primary_dfs_endpoint               = (known after apply)
+      + primary_dfs_host                   = (known after apply)
+      + primary_dfs_internet_endpoint      = (known after apply)
+      + primary_dfs_internet_host          = (known after apply)
+      + primary_dfs_microsoft_endpoint     = (known after apply)
+      + primary_dfs_microsoft_host         = (known after apply)
+      + primary_file_endpoint              = (known after apply)
+      + primary_file_host                  = (known after apply)
+      + primary_file_internet_endpoint     = (known after apply)
+      + primary_file_internet_host         = (known after apply)
+      + primary_file_microsoft_endpoint    = (known after apply)
+      + primary_file_microsoft_host        = (known after apply)
+      + primary_location                   = (known after apply)
+      + primary_queue_endpoint             = (known after apply)
+      + primary_queue_host                 = (known after apply)
+      + primary_queue_microsoft_endpoint   = (known after apply)
+      + primary_queue_microsoft_host       = (known after apply)
+      + primary_table_endpoint             = (known after apply)
+      + primary_table_host                 = (known after apply)
+      + primary_table_microsoft_endpoint   = (known after apply)
+      + primary_table_microsoft_host       = (known after apply)
+      + primary_web_endpoint               = (known after apply)
+      + primary_web_host                   = (known after apply)
+      + primary_web_internet_endpoint      = (known after apply)
+      + primary_web_internet_host          = (known after apply)
+      + primary_web_microsoft_endpoint     = (known after apply)
+      + primary_web_microsoft_host         = (known after apply)
+      + public_network_access_enabled      = true
+      + queue_encryption_key_type          = "Service"
+      + resource_group_name                = "rg-ailab-samarjith"
+      + secondary_access_key               = (sensitive value)
+      + secondary_blob_connection_string   = (sensitive value)
+      + secondary_blob_endpoint            = (known after apply)
+      + secondary_blob_host                = (known after apply)
+      + secondary_blob_internet_endpoint   = (known after apply)
+      + secondary_blob_internet_host       = (known after apply)
+      + secondary_blob_microsoft_endpoint  = (known after apply)
+      + secondary_blob_microsoft_host      = (known after apply)
+      + secondary_connection_string        = (sensitive value)
+      + secondary_dfs_endpoint             = (known after apply)
+      + secondary_dfs_host                 = (known after apply)
+      + secondary_dfs_internet_endpoint    = (known after apply)
+      + secondary_dfs_internet_host        = (known after apply)
+      + secondary_dfs_microsoft_endpoint   = (known after apply)
+      + secondary_dfs_microsoft_host       = (known after apply)
+      + secondary_file_endpoint            = (known after apply)
+      + secondary_file_host                = (known after apply)
+      + secondary_file_internet_endpoint   = (known after apply)
+      + secondary_file_internet_host       = (known after apply)
+      + secondary_file_microsoft_endpoint  = (known after apply)
+      + secondary_file_microsoft_host      = (known after apply)
+      + secondary_location                 = (known after apply)
+      + secondary_queue_endpoint           = (known after apply)
+      + secondary_queue_host               = (known after apply)
+      + secondary_queue_microsoft_endpoint = (known after apply)
+      + secondary_queue_microsoft_host     = (known after apply)
+      + secondary_table_endpoint           = (known after apply)
+      + secondary_table_host               = (known after apply)
+      + secondary_table_microsoft_endpoint = (known after apply)
+      + secondary_table_microsoft_host     = (known after apply)
+      + secondary_web_endpoint             = (known after apply)
+      + secondary_web_host                 = (known after apply)
+      + secondary_web_internet_endpoint    = (known after apply)
+      + secondary_web_internet_host        = (known after apply)
+      + secondary_web_microsoft_endpoint   = (known after apply)
+      + secondary_web_microsoft_host       = (known after apply)
+      + sftp_enabled                       = false
+      + shared_access_key_enabled          = true
+      + table_encryption_key_type          = "Service"
+      + tags                               = {
+          + "env"     = "lab"
+          + "owner"   = "samarjith"
+          + "project" = "FinBridge"
+          + "tower"   = "Network"
+        }
+
+      + blob_properties (known after apply)
+
+      + network_rules (known after apply)
+
+      + queue_properties (known after apply)
+
+      + routing (known after apply)
+
+      + share_properties (known after apply)
+
+      + static_website (known after apply)
+    }
+
+  # azurerm_subnet.app will be created
+  + resource "azurerm_subnet" "app" {
+      + address_prefixes                               = [
+          + "10.0.1.0/24",
+        ]
+      + default_outbound_access_enabled                = true
+      + enforce_private_link_endpoint_network_policies = (known after apply)
+      + enforce_private_link_service_network_policies  = (known after apply)
+      + id                                             = (known after apply)
+      + name                                           = "snet-app"
+      + private_endpoint_network_policies              = (known after apply)
+      + private_endpoint_network_policies_enabled      = (known after apply)
+      + private_link_service_network_policies_enabled  = (known after apply)
+      + resource_group_name                            = "rg-ailab-samarjith"
+      + virtual_network_name                           = "vnet-ailab"
+    }
+
+  # azurerm_subnet.db will be created
+  + resource "azurerm_subnet" "db" {
+      + address_prefixes                               = [
+          + "10.0.2.0/24",
+        ]
+      + default_outbound_access_enabled                = true
+      + enforce_private_link_endpoint_network_policies = (known after apply)
+      + enforce_private_link_service_network_policies  = (known after apply)
+      + id                                             = (known after apply)
+      + name                                           = "snet-db"
+      + private_endpoint_network_policies              = (known after apply)
+      + private_endpoint_network_policies_enabled      = (known after apply)
+      + private_link_service_network_policies_enabled  = (known after apply)
+      + resource_group_name                            = "rg-ailab-samarjith"
+      + virtual_network_name                           = "vnet-ailab"
+    }
+
+  # azurerm_subnet_network_security_group_association.app will be created
+  + resource "azurerm_subnet_network_security_group_association" "app" {
+      + id                        = (known after apply)
+      + network_security_group_id = (known after apply)
+      + subnet_id                 = (known after apply)
+    }
+
+  # azurerm_subnet_network_security_group_association.db will be created
+  + resource "azurerm_subnet_network_security_group_association" "db" {
+      + id                        = (known after apply)
+      + network_security_group_id = (known after apply)
+      + subnet_id                 = (known after apply)
+    }
+
+  # azurerm_virtual_network.lab will be created
+  + resource "azurerm_virtual_network" "lab" {
+      + address_space       = [
+          + "10.0.0.0/16",
+        ]
+      + dns_servers         = (known after apply)
+      + guid                = (known after apply)
+      + id                  = (known after apply)
+      + location            = "eastus"
+      + name                = "vnet-ailab"
+      + resource_group_name = "rg-ailab-samarjith"
+      + subnet              = (known after apply)
+      + tags                = {
+          + "env"     = "lab"
+          + "owner"   = "samarjith"
+          + "project" = "FinBridge"
+          + "tower"   = "Network"
+        }
+    }
+
+  # azurerm_windows_virtual_machine.app will be created
+  + resource "azurerm_windows_virtual_machine" "app" {
+      + admin_password                                         = (sensitive value)
+      + admin_username                                         = "labadmin"
+      + allow_extension_operations                             = true
+      + bypass_platform_safety_checks_on_user_schedule_enabled = false
+      + computer_name                                          = (known after apply)
+      + disk_controller_type                                   = (known after apply)
+      + enable_automatic_updates                               = true
+      + extensions_time_budget                                 = "PT1H30M"
+      + hotpatching_enabled                                    = false
+      + id                                                     = (known after apply)
+      + location                                               = "eastus"
+      + max_bid_price                                          = -1
+      + name                                                   = "vm-app"
+      + network_interface_ids                                  = (known after apply)
+      + patch_assessment_mode                                  = "ImageDefault"
+      + patch_mode                                             = "AutomaticByOS"
+      + platform_fault_domain                                  = -1
+      + priority                                               = "Regular"
+      + private_ip_address                                     = (known after apply)
+      + private_ip_addresses                                   = (known after apply)
+      + provision_vm_agent                                     = true
+      + public_ip_address                                      = (known after apply)
+      + public_ip_addresses                                    = (known after apply)
+      + resource_group_name                                    = "rg-ailab-samarjith"
+      + size                                                   = "Standard_B2s"
+      + tags                                                   = {
+          + "env"     = "lab"
+          + "owner"   = "samarjith"
+          + "project" = "FinBridge"
+          + "tower"   = "Network"
+        }
+      + virtual_machine_id                                     = (known after apply)
+      + vm_agent_platform_updates_enabled                      = false
+
+      + os_disk {
+          + caching                   = "ReadWrite"
+          + disk_size_gb              = (known after apply)
+          + name                      = (known after apply)
+          + storage_account_type      = "Standard_LRS"
+          + write_accelerator_enabled = false
+        }
+
+      + source_image_reference {
+          + offer     = "WindowsServer"
+          + publisher = "MicrosoftWindowsServer"
+          + sku       = "2022-datacenter-azure-edition"
+          + version   = "latest"
+        }
+
+      + termination_notification (known after apply)
+    }
+
+  # azurerm_windows_virtual_machine.db will be created
+  + resource "azurerm_windows_virtual_machine" "db" {
+      + admin_password                                         = (sensitive value)
+      + admin_username                                         = "labadmin"
+      + allow_extension_operations                             = true
+      + bypass_platform_safety_checks_on_user_schedule_enabled = false
+      + computer_name                                          = (known after apply)
+      + disk_controller_type                                   = (known after apply)
+      + enable_automatic_updates                               = true
+      + extensions_time_budget                                 = "PT1H30M"
+      + hotpatching_enabled                                    = false
+      + id                                                     = (known after apply)
+      + location                                               = "eastus"
+      + max_bid_price                                          = -1
+      + name                                                   = "vm-db"
+      + network_interface_ids                                  = (known after apply)
+      + patch_assessment_mode                                  = "ImageDefault"
+      + patch_mode                                             = "AutomaticByOS"
+      + platform_fault_domain                                  = -1
+      + priority                                               = "Regular"
+      + private_ip_address                                     = (known after apply)
+      + private_ip_addresses                                   = (known after apply)
+      + provision_vm_agent                                     = true
+      + public_ip_address                                      = (known after apply)
+      + public_ip_addresses                                    = (known after apply)
+      + resource_group_name                                    = "rg-ailab-samarjith"
+      + size                                                   = "Standard_B2s"
+      + tags                                                   = {
+          + "env"     = "lab"
+          + "owner"   = "samarjith"
+          + "project" = "FinBridge"
+          + "tower"   = "Network"
+        }
+      + virtual_machine_id                                     = (known after apply)
+      + vm_agent_platform_updates_enabled                      = false
+
+      + os_disk {
+          + caching                   = "ReadWrite"
+          + disk_size_gb              = (known after apply)
+          + name                      = (known after apply)
+          + storage_account_type      = "Standard_LRS"
+          + write_accelerator_enabled = false
+        }
+
+      + source_image_reference {
+          + offer     = "WindowsServer"
+          + publisher = "MicrosoftWindowsServer"
+          + sku       = "2022-datacenter-azure-edition"
+          + version   = "latest"
+        }
+
+      + termination_notification (known after apply)
+    }
+
+  # random_string.sa will be created
+  + resource "random_string" "sa" {
+      + id          = (known after apply)
+      + length      = 6
+      + lower       = true
+      + min_lower   = 0
+      + min_numeric = 0
+      + min_special = 0
+      + min_upper   = 0
+      + number      = true
+      + numeric     = true
+      + result      = (known after apply)
+      + special     = false
+      + upper       = false
+    }
+
+Plan: 15 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + app_public_ip  = (known after apply)
+  + db_private_ip  = (known after apply)
+  + nsg_db_name    = "nsg-db"
+  + rdp_note       = "RDP to app_public_ip as labadmin / (your admin_password)"
+  + resource_group = "rg-ailab-samarjith"
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+Saved the plan to: tfplan
+
+To perform exactly these actions, run the following command to apply:
+    terraform apply "tfplan"
+
+c:\Users\labuser\Documents\training\ai4infrarework\iac>C:\Windows\System32\terraform_1.15.8_windows_386\terraform.exe apply tfplan
+random_string.sa: Creating...
+random_string.sa: Creation complete after 0s [id=nw4x3j]
+azurerm_resource_group.lab: Creating...
+azurerm_resource_group.lab: Still creating... [00m10s elapsed]
+azurerm_resource_group.lab: Creation complete after 10s [id=/subscriptions/b0b5f920-f879-4c54-9cf4-ee2410b65536/resourceGroups/rg-ailab-samarjith]
+azurerm_network_security_group.db: Creating...
+azurerm_virtual_network.lab: Creating...
+azurerm_public_ip.app: Creating...
+azurerm_network_security_group.app: Creating...
+azurerm_storage_account.lab: Creating...
+azurerm_network_security_group.app: Creation complete after 2s [id=/subscriptions/b0b5f920-f879-4c54-9cf4-ee2410b65536/resourceGroups/rg-ailab-samarjith/providers/Microsoft.Network/networkSecurityGroups/nsg-app]
+azurerm_network_security_group.db: Creation complete after 3s [id=/subscriptions/b0b5f920-f879-4c54-9cf4-ee2410b65536/resourceGroups/rg-ailab-samarjith/providers/Microsoft.Network/networkSecurityGroups/nsg-db]
+azurerm_public_ip.app: Creation complete after 4s [id=/subscriptions/b0b5f920-f879-4c54-9cf4-ee2410b65536/resourceGroups/rg-ailab-samarjith/providers/Microsoft.Network/publicIPAddresses/pip-app]
+azurerm_virtual_network.lab: Creation complete after 5s [id=/subscriptions/b0b5f920-f879-4c54-9cf4-ee2410b65536/resourceGroups/rg-ailab-samarjith/providers/Microsoft.Network/virtualNetworks/vnet-ailab]
+azurerm_subnet.db: Creating...
+azurerm_subnet.app: Creating...
+azurerm_storage_account.lab: Still creating... [00m10s elapsed]
+azurerm_subnet.db: Creation complete after 6s [id=/subscriptions/b0b5f920-f879-4c54-9cf4-ee2410b65536/resourceGroups/rg-ailab-samarjith/providers/Microsoft.Network/virtualNetworks/vnet-ailab/subnets/snet-db]
+azurerm_subnet_network_security_group_association.db: Creating...
+azurerm_network_interface.db: Creating...
+azurerm_subnet.app: Creation complete after 10s [id=/subscriptions/b0b5f920-f879-4c54-9cf4-ee2410b65536/resourceGroups/rg-ailab-samarjith/providers/Microsoft.Network/virtualNetworks/vnet-ailab/subnets/snet-app]
+azurerm_subnet_network_security_group_association.app: Creating...
+azurerm_network_interface.app: Creating...
+azurerm_storage_account.lab: Still creating... [00m20s elapsed]
+azurerm_subnet_network_security_group_association.db: Creation complete after 10s [id=/subscriptions/b0b5f920-f879-4c54-9cf4-ee2410b65536/resourceGroups/rg-ailab-samarjith/providers/Microsoft.Network/virtualNetworks/vnet-ailab/subnets/snet-db]
+azurerm_network_interface.db: Still creating... [00m10s elapsed]
+azurerm_subnet_network_security_group_association.app: Still creating... [00m10s elapsed]
+azurerm_network_interface.app: Still creating... [00m10s elapsed]
+azurerm_storage_account.lab: Still creating... [00m30s elapsed]
+azurerm_network_interface.db: Still creating... [00m20s elapsed]
+azurerm_network_interface.db: Creation complete after 21s [id=/subscriptions/b0b5f920-f879-4c54-9cf4-ee2410b65536/resourceGroups/rg-ailab-samarjith/providers/Microsoft.Network/networkInterfaces/nic-db]
+azurerm_windows_virtual_machine.db: Creating...
+azurerm_subnet_network_security_group_association.app: Still creating... [00m20s elapsed]
+azurerm_network_interface.app: Still creating... [00m20s elapsed]
+azurerm_subnet_network_security_group_association.app: Creation complete after 23s [id=/subscriptions/b0b5f920-f879-4c54-9cf4-ee2410b65536/resourceGroups/rg-ailab-samarjith/providers/Microsoft.Network/virtualNetworks/vnet-ailab/subnets/snet-app]
+azurerm_storage_account.lab: Still creating... [00m40s elapsed]
+azurerm_network_interface.app: Creation complete after 25s [id=/subscriptions/b0b5f920-f879-4c54-9cf4-ee2410b65536/resourceGroups/rg-ailab-samarjith/providers/Microsoft.Network/networkInterfaces/nic-app]
+azurerm_windows_virtual_machine.app: Creating...
+azurerm_windows_virtual_machine.db: Still creating... [00m10s elapsed]
+azurerm_storage_account.lab: Still creating... [00m50s elapsed]
+azurerm_windows_virtual_machine.app: Still creating... [00m10s elapsed]
+azurerm_windows_virtual_machine.db: Still creating... [00m20s elapsed]
+azurerm_storage_account.lab: Still creating... [01m00s elapsed]
+azurerm_windows_virtual_machine.app: Still creating... [00m20s elapsed]
+azurerm_windows_virtual_machine.db: Still creating... [00m30s elapsed]
+azurerm_storage_account.lab: Creation complete after 1m4s [id=/subscriptions/b0b5f920-f879-4c54-9cf4-ee2410b65536/resourceGroups/rg-ailab-samarjith/providers/Microsoft.Storage/storageAccounts/stailabsamarjithnw4x3j]
+azurerm_windows_virtual_machine.app: Still creating... [00m30s elapsed]
+azurerm_windows_virtual_machine.db: Still creating... [00m40s elapsed]
+azurerm_windows_virtual_machine.app: Still creating... [00m40s elapsed]
+azurerm_windows_virtual_machine.db: Still creating... [00m50s elapsed]
+azurerm_windows_virtual_machine.app: Still creating... [00m50s elapsed]
+azurerm_windows_virtual_machine.db: Still creating... [01m00s elapsed]
+azurerm_windows_virtual_machine.app: Still creating... [01m00s elapsed]
+azurerm_windows_virtual_machine.db: Still creating... [01m10s elapsed]
+azurerm_windows_virtual_machine.app: Still creating... [01m10s elapsed]
+azurerm_windows_virtual_machine.db: Still creating... [01m20s elapsed]
+azurerm_windows_virtual_machine.app: Still creating... [01m20s elapsed]
+azurerm_windows_virtual_machine.db: Still creating... [01m30s elapsed]
+azurerm_windows_virtual_machine.db: Creation complete after 1m35s [id=/subscriptions/b0b5f920-f879-4c54-9cf4-ee2410b65536/resourceGroups/rg-ailab-samarjith/providers/Microsoft.Compute/virtualMachines/vm-db]
+azurerm_windows_virtual_machine.app: Still creating... [01m30s elapsed]
+azurerm_windows_virtual_machine.app: Creation complete after 1m35s [id=/subscriptions/b0b5f920-f879-4c54-9cf4-ee2410b65536/resourceGroups/rg-ailab-samarjith/providers/Microsoft.Compute/virtualMachines/vm-app]
+
+Apply complete! Resources: 15 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+app_public_ip = "20.127.63.98"
+db_private_ip = "10.0.2.10"
+nsg_db_name = "nsg-db"
+rdp_note = "RDP to app_public_ip as labadmin / (your admin_password)"
+resource_group = "rg-ailab-samarjith"
+
+c:\Users\labuser\Documents\training\ai4infrarework\iac>
+c:\Users\labuser\Documents\training\ai4infrarework\iac>az vm list --resource-group rg-ailab-samarjith --output table
+Name    ResourceGroup       Location
+------  ------------------  ----------
+vm-app  rg-ailab-samarjith  eastus
+vm-db   rg-ailab-samarjith  eastus
+
+c:\Users\labuser\Documents\training\ai4infrarework\iac>C:\Windows\System32\terraform_1.15.8_windows_386\terraform.exe fmt
+
+c:\Users\labuser\Documents\training\ai4infrarework\iac>C:\Windows\System32\terraform_1.15.8_windows_386\terraform.exe validate
+Success! The configuration is valid.
+
+
+c:\Users\labuser\Documents\training\ai4infrarework\iac>C:\Windows\System32\terraform_1.15.8_windows_386\terraform.exe plan
+random_string.sa: Refreshing state... [id=nw4x3j]
+azurerm_resource_group.lab: Refreshing state... [id=/subscriptions/b0b5f920-f879-4c54-9cf4-ee2410b65536/resourceGroups/rg-ailab-samarjith]
+azurerm_network_security_group.app: Refreshing state... [id=/subscriptions/b0b5f920-f879-4c54-9cf4-ee2410b65536/resourceGroups/rg-ailab-samarjith/providers/Microsoft.Network/networkSecurityGroups/nsg-app]
+azurerm_public_ip.app: Refreshing state... [id=/subscriptions/b0b5f920-f879-4c54-9cf4-ee2410b65536/resourceGroups/rg-ailab-samarjith/providers/Microsoft.Network/publicIPAddresses/pip-app]
+azurerm_storage_account.lab: Refreshing state... [id=/subscriptions/b0b5f920-f879-4c54-9cf4-ee2410b65536/resourceGroups/rg-ailab-samarjith/providers/Microsoft.Storage/storageAccounts/stailabsamarjithnw4x3j]
+azurerm_virtual_network.lab: Refreshing state... [id=/subscriptions/b0b5f920-f879-4c54-9cf4-ee2410b65536/resourceGroups/rg-ailab-samarjith/providers/Microsoft.Network/virtualNetworks/vnet-ailab]
+azurerm_network_security_group.db: Refreshing state... [id=/subscriptions/b0b5f920-f879-4c54-9cf4-ee2410b65536/resourceGroups/rg-ailab-samarjith/providers/Microsoft.Network/networkSecurityGroups/nsg-db]
+azurerm_subnet.db: Refreshing state... [id=/subscriptions/b0b5f920-f879-4c54-9cf4-ee2410b65536/resourceGroups/rg-ailab-samarjith/providers/Microsoft.Network/virtualNetworks/vnet-ailab/subnets/snet-db]
+azurerm_subnet.app: Refreshing state... [id=/subscriptions/b0b5f920-f879-4c54-9cf4-ee2410b65536/resourceGroups/rg-ailab-samarjith/providers/Microsoft.Network/virtualNetworks/vnet-ailab/subnets/snet-app]
+azurerm_subnet_network_security_group_association.db: Refreshing state... [id=/subscriptions/b0b5f920-f879-4c54-9cf4-ee2410b65536/resourceGroups/rg-ailab-samarjith/providers/Microsoft.Network/virtualNetworks/vnet-ailab/subnets/snet-db]
+azurerm_network_interface.db: Refreshing state... [id=/subscriptions/b0b5f920-f879-4c54-9cf4-ee2410b65536/resourceGroups/rg-ailab-samarjith/providers/Microsoft.Network/networkInterfaces/nic-db]
+azurerm_network_interface.app: Refreshing state... [id=/subscriptions/b0b5f920-f879-4c54-9cf4-ee2410b65536/resourceGroups/rg-ailab-samarjith/providers/Microsoft.Network/networkInterfaces/nic-app]
+azurerm_subnet_network_security_group_association.app: Refreshing state... [id=/subscriptions/b0b5f920-f879-4c54-9cf4-ee2410b65536/resourceGroups/rg-ailab-samarjith/providers/Microsoft.Network/virtualNetworks/vnet-ailab/subnets/snet-app]
+azurerm_windows_virtual_machine.db: Refreshing state... [id=/subscriptions/b0b5f920-f879-4c54-9cf4-ee2410b65536/resourceGroups/rg-ailab-samarjith/providers/Microsoft.Compute/virtualMachines/vm-db]
+azurerm_windows_virtual_machine.app: Refreshing state... [id=/subscriptions/b0b5f920-f879-4c54-9cf4-ee2410b65536/resourceGroups/rg-ailab-samarjith/providers/Microsoft.Compute/virtualMachines/vm-app]
+
+Terraform used the selected providers to generate the following execution plan. Resource actions are indicated with the following symbols:
+  ~ update in-place
+
+Terraform will perform the following actions:
+
+  # azurerm_windows_virtual_machine.app will be updated in-place
+  ~ resource "azurerm_windows_virtual_machine" "app" {
+        id                                                     = "/subscriptions/b0b5f920-f879-4c54-9cf4-ee2410b65536/resourceGroups/rg-ailab-samarjith/providers/Microsoft.Compute/virtualMachines/vm-app"
+        name                                                   = "vm-app"
+        tags                                                   = {
+            "env"     = "lab"
+            "owner"   = "samarjith"
+            "project" = "FinBridge"
+            "tower"   = "Network"
+        }
+      ~ vm_agent_platform_updates_enabled                      = true -> false
+        # (41 unchanged attributes hidden)
+
+        # (2 unchanged blocks hidden)
+    }
+
+  # azurerm_windows_virtual_machine.db will be updated in-place
+  ~ resource "azurerm_windows_virtual_machine" "db" {
+        id                                                     = "/subscriptions/b0b5f920-f879-4c54-9cf4-ee2410b65536/resourceGroups/rg-ailab-samarjith/providers/Microsoft.Compute/virtualMachines/vm-db"
+        name                                                   = "vm-db"
+        tags                                                   = {
+            "env"     = "lab"
+            "owner"   = "samarjith"
+            "project" = "FinBridge"
+            "tower"   = "Network"
+        }
+      ~ vm_agent_platform_updates_enabled                      = true -> false
+        # (41 unchanged attributes hidden)
+
+        # (2 unchanged blocks hidden)
+    }
+
+Plan: 0 to add, 2 to change, 0 to destroy.
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't guarantee to take exactly these actions if you run "terraform apply" now.
+
+c:\Users\labuser\Documents\training\ai4infrarework\iac>
+

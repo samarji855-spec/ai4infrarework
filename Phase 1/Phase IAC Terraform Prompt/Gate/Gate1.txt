@@ -1,0 +1,4 @@
+c:\Users\labuser\Documents\training\ai4infrarework\iac>C:\Windows\System32\terraform_1.15.8_windows_386\terraform.exe fmt
+
+c:\Users\labuser\Documents\training\ai4infrarework\iac>C:\Windows\System32\terraform_1.15.8_windows_386\terraform.exe validate
+Success! The configuration is valid.

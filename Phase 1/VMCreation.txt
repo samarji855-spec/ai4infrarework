@@ -1,0 +1,7 @@
+c:\Users\labuser\Documents\training\ai4infrarework\iac>az vm list --resource-group rg-ailab-samarjith --output table
+Name    ResourceGroup       Location
+------  ------------------  ----------
+vm-app  rg-ailab-samarjith  eastus
+vm-db   rg-ailab-samarjith  eastus
+
+c:\Users\labuser\Documents\training\ai4infrarework\iac>

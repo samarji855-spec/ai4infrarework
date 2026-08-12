@@ -1,0 +1,20 @@
+[0m[1mrandom_string.sa: Refreshing state... [id=nw4x3j][0m
+[0m[1mazurerm_resource_group.lab: Refreshing state... [id=/subscriptions/b0b5f920-f879-4c54-9cf4-ee2410b65536/resourceGroups/rg-ailab-samarjith][0m
+[0m[1mazurerm_public_ip.app: Refreshing state... [id=/subscriptions/b0b5f920-f879-4c54-9cf4-ee2410b65536/resourceGroups/rg-ailab-samarjith/providers/Microsoft.Network/publicIPAddresses/pip-app][0m
+[0m[1mazurerm_virtual_network.lab: Refreshing state... [id=/subscriptions/b0b5f920-f879-4c54-9cf4-ee2410b65536/resourceGroups/rg-ailab-samarjith/providers/Microsoft.Network/virtualNetworks/vnet-ailab][0m
+[0m[1mazurerm_storage_account.lab: Refreshing state... [id=/subscriptions/b0b5f920-f879-4c54-9cf4-ee2410b65536/resourceGroups/rg-ailab-samarjith/providers/Microsoft.Storage/storageAccounts/stailabsamarjithnw4x3j][0m
+[0m[1mazurerm_network_security_group.db: Refreshing state... [id=/subscriptions/b0b5f920-f879-4c54-9cf4-ee2410b65536/resourceGroups/rg-ailab-samarjith/providers/Microsoft.Network/networkSecurityGroups/nsg-db][0m
+[0m[1mazurerm_network_security_group.app: Refreshing state... [id=/subscriptions/b0b5f920-f879-4c54-9cf4-ee2410b65536/resourceGroups/rg-ailab-samarjith/providers/Microsoft.Network/networkSecurityGroups/nsg-app][0m
+[0m[1mazurerm_subnet.app: Refreshing state... [id=/subscriptions/b0b5f920-f879-4c54-9cf4-ee2410b65536/resourceGroups/rg-ailab-samarjith/providers/Microsoft.Network/virtualNetworks/vnet-ailab/subnets/snet-app][0m
+[0m[1mazurerm_subnet.db: Refreshing state... [id=/subscriptions/b0b5f920-f879-4c54-9cf4-ee2410b65536/resourceGroups/rg-ailab-samarjith/providers/Microsoft.Network/virtualNetworks/vnet-ailab/subnets/snet-db][0m
+[0m[1mazurerm_subnet_network_security_group_association.app: Refreshing state... [id=/subscriptions/b0b5f920-f879-4c54-9cf4-ee2410b65536/resourceGroups/rg-ailab-samarjith/providers/Microsoft.Network/virtualNetworks/vnet-ailab/subnets/snet-app][0m
+[0m[1mazurerm_subnet_network_security_group_association.db: Refreshing state... [id=/subscriptions/b0b5f920-f879-4c54-9cf4-ee2410b65536/resourceGroups/rg-ailab-samarjith/providers/Microsoft.Network/virtualNetworks/vnet-ailab/subnets/snet-db][0m
+[0m[1mazurerm_network_interface.db: Refreshing state... [id=/subscriptions/b0b5f920-f879-4c54-9cf4-ee2410b65536/resourceGroups/rg-ailab-samarjith/providers/Microsoft.Network/networkInterfaces/nic-db][0m
+[0m[1mazurerm_network_interface.app: Refreshing state... [id=/subscriptions/b0b5f920-f879-4c54-9cf4-ee2410b65536/resourceGroups/rg-ailab-samarjith/providers/Microsoft.Network/networkInterfaces/nic-app][0m
+[0m[1mazurerm_windows_virtual_machine.db: Refreshing state... [id=/subscriptions/b0b5f920-f879-4c54-9cf4-ee2410b65536/resourceGroups/rg-ailab-samarjith/providers/Microsoft.Compute/virtualMachines/vm-db][0m
+[0m[1mazurerm_windows_virtual_machine.app: Refreshing state... [id=/subscriptions/b0b5f920-f879-4c54-9cf4-ee2410b65536/resourceGroups/rg-ailab-samarjith/providers/Microsoft.Compute/virtualMachines/vm-app][0m
+
+[0m[1m[32mNo changes.[0m[1m Your infrastructure matches the configuration.[0m
+
+[0mTerraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.
